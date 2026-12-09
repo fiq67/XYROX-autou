@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xyrox Auto</title>
+<style>
+:root{--bg:#fff7d6;--card:#fff;--ink:#111;--y:#ffd60a;--b:#2563eb;--ok:#15803d;--er:#dc2626;--sh:#111}
+:root[data-t=dark]{--bg:#0e1020;--card:#191d33;--ink:#f4f4f5;--sh:#ffd60a;--ok:#4ade80;--er:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.2em}
+main{width:100%;max-width:560px;margin:0 auto;padding:16px;flex:1}
+header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.logo{background:var(--y);color:#111;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--sh);padding:8px;display:grid;place-items:center}
+h1{font-size:24px;margin:0;flex:1;letter-spacing:-.5px}
+button,input,select{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:3px solid var(--ink);background:var(--y);color:#111;padding:10px 14px;font-weight:800;cursor:pointer;box-shadow:4px 4px 0 var(--sh);transition:transform .08s,box-shadow .08s}
+.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 var(--sh)}
+.btn.b{background:var(--b);color:#fff}
+.btn.sm{padding:6px 10px;box-shadow:3px 3px 0 var(--sh)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tab.on{background:var(--b);color:#fff}
+.card{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--sh);padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:17px;display:flex;align-items:center;gap:8px}
+label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;margin:10px 0 4px}
+input,select{width:100%;padding:10px;background:var(--bg);border:3px solid var(--ink);outline:none;border-radius:0}
+input:focus,select:focus{border-color:var(--b)}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.lim{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--y);color:#111;border:3px solid var(--ink);padding:8px 10px;margin-bottom:6px;font-weight:800}
+.lim b{font-size:20px}
+.res{margin-top:12px;padding:10px;border:3px solid var(--ink);display:flex;gap:8px;align-items:flex-start;word-break:break-word}
+.res.ok{border-color:var(--ok);color:var(--ok)}.res.err{border-color:var(--er);color:var(--er)}
+.off{color:var(--er);margin-top:8px;display:flex;gap:6px;align-items:center}
+#banner{background:var(--er);color:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--sh);padding:10px;margin-bottom:14px;display:flex;gap:8px;align-items:flex-start;word-break:break-word}
+#banner span{flex:1}#banner button{background:none;border:0;color:#fff;cursor:pointer;padding:0}
+[hidden]{display:none!important}
+.warn{background:var(--y);color:#111;border:3px solid var(--ink);padding:8px;margin-bottom:10px;display:flex;gap:8px;font-size:13px}
+.item{border:3px solid var(--ink);padding:8px;margin-top:8px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.item small{display:block;font-weight:600;opacity:.8}
+.chip{background:var(--b);color:#fff;padding:1px 6px;font-size:12px;margin-left:6px}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tg .btn.on{background:var(--ok);color:#fff}.tg .btn.offb{background:var(--er);color:#fff}
+footer{text-align:center;padding:16px;font-weight:800;display:flex;gap:6px;justify-content:center;align-items:center}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></symbol>
+<symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></symbol>
+<symbol id="i-poll" viewBox="0 0 24 24"><path d="M3 3v18h18M8 17v-5M13 17V8M18 17v-9"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></symbol>
+<symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></symbol>
+<symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10M18.4 6.6a9 9 0 11-12.8 0"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0114.8-3.4L23 10M1 14l4.7 4.4A9 9 0 0020.5 15"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0zM12 9v4M12 17h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L21 2M16 7l3 3"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L2 12V2h10l8.6 8.6a2 2 0 010 2.8zM7 7h.01"/></symbol>
+</defs></svg>
+
+<main>
+<header>
+  <div class="logo"><svg class="ic"><use href="#i-bolt"/></svg></div>
+  <h1>Xyrox Auto</h1>
+  <button class="btn sm" id="theme" aria-label="Ganti tema"><svg class="ic"><use href="#i-moon"/></svg></button>
+</header>
+
+<div id="banner" hidden><svg class="ic"><use href="#i-alert"/></svg><span></span><button id="bx" aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button></div>
+
+<div class="tabs">
+  <button class="btn tab on" data-t="react"><svg class="ic"><use href="#i-smile"/></svg>React</button>
+  <button class="btn tab" data-t="poll"><svg class="ic"><use href="#i-poll"/></svg>Poll</button>
+</div>
+
+<section class="card pane" id="p-react">
+  <h2><svg class="ic"><use href="#i-smile"/></svg>Auto React Saluran</h2>
+  <div class="lim"><span><svg class="ic"><use href="#i-bolt"/></svg> Sisa limit React: <b id="left-react">3</b></span><span id="cd-react"><svg class="ic"><use href="#i-clock"/></svg></span></div>
+  <label><svg class="ic"><use href="#i-link"/></svg>Link post saluran</label>
+  <input id="r-link" placeholder="https://whatsapp.com/channel/ID/NOMOR" autocomplete="off">
+  <label><svg class="ic"><use href="#i-smile"/></svg>Reaction (1-5 emoji, pisah koma)</label>
+  <input id="r-emo" placeholder="😈,🤍,🙁,🙏🏼,🔥" autocomplete="off">
+  <div class="off" id="off-react" hidden><svg class="ic"><use href="#i-power"/></svg>React dinonaktifkan admin</div>
+  <p></p><button class="btn b" id="r-go" style="width:100%"><svg class="ic"><use href="#i-send"/></svg>Kirim Reaction</button>
+  <div class="res" id="res-react" hidden></div>
+</section>
+
+<section class="card pane" id="p-poll" hidden>
+  <h2><svg class="ic"><use href="#i-poll"/></svg>Auto Poll Saluran</h2>
+  <div class="lim"><span><svg class="ic"><use href="#i-bolt"/></svg> Sisa limit Poll: <b id="left-poll">3</b></span><span id="cd-poll"><svg class="ic"><use href="#i-clock"/></svg></span></div>
+  <label><svg class="ic"><use href="#i-link"/></svg>Link post polling</label>
+  <input id="p-link" placeholder="https://whatsapp.com/channel/ID/NOMOR" autocomplete="off">
+  <label><svg class="ic"><use href="#i-hash"/></svg>Nomor pilihan (1-20)</label>
+  <input id="p-num" type="number" min="1" max="20" value="1" inputmode="numeric">
+  <div class="off" id="off-poll" hidden><svg class="ic"><use href="#i-power"/></svg>Poll dinonaktifkan admin</div>
+  <p></p><button class="btn b" id="p-go" style="width:100%"><svg class="ic"><use href="#i-send"/></svg>Kirim Vote</button>
+  <div class="res" id="res-poll" hidden></div>
+</section>
+
+<section class="card">
+  <h2><svg class="ic"><use href="#i-gift"/></svg>Tebus Kode</h2>
+  <div class="row"><input id="code" placeholder="Masukkan kode hadiah" autocomplete="off" autocapitalize="off"><button class="btn" id="code-go" style="flex:none"><svg class="ic"><use href="#i-key"/></svg>Tebus</button></div>
+  <div class="res" id="res-code" hidden></div>
+</section>
+
+<section class="card" id="admin" hidden>
+  <h2><svg class="ic"><use href="#i-shield"/></svg>Panel Admin<button class="btn sm" id="a-close" style="margin-left:auto"><svg class="ic"><use href="#i-x"/></svg>Tutup</button></h2>
+  <div class="row"><div><label><svg class="ic"><use href="#i-list"/></svg>Tipe</label><select id="a-type"><option value="react">React</option><option value="poll">Poll</option></select></div>
+  <div><label><svg class="ic"><use href="#i-gift"/></svg>Hadiah limit</label><input id="a-rw" type="number" min="1" value="5"></div></div>
+  <div class="row"><div><label><svg class="ic"><use href="#i-cal"/></svg>Berlaku hari (0 = bebas)</label><input id="a-dy" type="number" min="0" value="0"></div></div>
+  <p></p><button class="btn b" id="a-make" style="width:100%"><svg class="ic"><use href="#i-plus"/></svg>Buat</button>
+  <div class="res" id="res-admin" hidden></div>
+  <div class="tg"><button class="btn sm" id="z-react"><svg class="ic"><use href="#i-refresh"/></svg>Reset limit React</button><button class="btn sm" id="z-poll"><svg class="ic"><use href="#i-refresh"/></svg>Reset limit Poll</button></div>
+  <h2 style="margin-top:14px"><svg class="ic"><use href="#i-list"/></svg>Kode Dibuat di Perangkat Ini<button class="btn sm" id="a-ref" style="margin-left:auto" aria-label="Muat ulang"><svg class="ic"><use href="#i-refresh"/></svg></button></h2>
+  <div id="a-list"></div>
+</section>
+</main>
+<footer><svg class="ic"><use href="#i-bolt"/></svg>Powered by FiqDev</footer>
+
+<script id="core">
+const API_KEY_REACT='Gengar10_f',API_KEY_POLL='gengar10_f',API_BASE='https://api.nexadev.my.id/api';
+const REACT_ON=true,POLL_ON=true; // ganti true jadi false lalu upload ulang untuk mematikan fitur (kotak kode tetap ada)
+const CODES={}; // kode tetap dengan nama sendiri, contoh: {'GWGANTENGJIRT':{type:'react',reward:5},'BAGIPOLL':{type:'poll',reward:3}}
+const CODES_U=Object.fromEntries(Object.entries(CODES).map(([k,v])=>[k.toUpperCase(),v]));
+const ADMIN_WORD='FIQSAYANGNAZWA',FREE=3,LOCK_MS=864e5,TIMEOUT=90000,F={react:'React',poll:'Poll'};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+async function tx(path,fn){
+  const db=ls.get('xa_ldb',{}),ks=path.split('/');let o=db;
+  for(let i=0;i<ks.length-1;i++)o=o[ks[i]]=o[ks[i]]||{};
+  const k=ks[ks.length-1],cur=o[k]===undefined?null:o[k],nx=fn(cur);
+  if(nx===undefined)return{ok:false,cur};
+  o[k]=nx;ls.set('xa_ldb',db);return{ok:true,val:nx};
+}
+async function dbList(path){return ls.get('xa_ldb',{})[path]||{}}
+async function getFlags(){return{react:REACT_ON,poll:POLL_ON}}
+// limit per fitur (per perangkat)
+function lim(f){const s=ls.get('xa_lim',{});let r=s[f]||{left:FREE,lock:0};
+  if(r.left<=0&&r.lock&&Date.now()>=r.lock){r={left:FREE,lock:0};s[f]=r;ls.set('xa_lim',s)}return r}
+function setLim(f,r){const s=ls.get('xa_lim',{});s[f]=r;ls.set('xa_lim',s)}
+function spend(f){const r=lim(f);r.left--;if(r.left<=0){r.left=0;r.lock=Date.now()+LOCK_MS}setLim(f,r)}
+function addLim(f,n){const r=lim(f);r.left+=n;r.lock=0;setLim(f,r)}
+function resetLim(f){setLim(f,{left:FREE,lock:0})}
+// kode
+const b36=(n,l)=>n.toString(36).toUpperCase().padStart(l,'0');
+const hsh=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%1296;return b36(h,2)};
+function mkRandom(type,rw,mx,days){
+  const ex=days>0?Math.floor((Date.now()+days*864e5)/864e5):0,A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let rn='';
+  for(let i=0;i<4;i++)rn+=A[Math.floor(Math.random()*A.length)];
+  const body='XA'+(type==='react'?'R':'P')+b36(rw,2)+b36(mx,2)+b36(ex,3)+rn;
+  return body+hsh(body+'XYROX');
+}
+function decode(c){
+  const m=/^XA([RP])([0-9A-Z]{2})([0-9A-Z]{2})([0-9A-Z]{3})([0-9A-Z]{4})([0-9A-Z]{2})$/.exec(c);
+  if(!m||hsh(c.slice(0,-2)+'XYROX')!==m[6])return null;
+  const p=x=>parseInt(x,36),e=p(m[4]);
+  return{name:c,type:m[1]==='R'?'react':'poll',reward:p(m[2]),max:p(m[3]),used:0,exp:e?e*864e5:0};
+}
+async function createCode(o){
+  const rw=+o.reward,dy=+(o.days||0),type=o.type;
+  if(!(type in F))return{ok:false,msg:'Tipe tidak valid'};
+  if(!Number.isInteger(rw)||rw<1||rw>1295)return{ok:false,msg:'Hadiah harus bilangan 1-1295'};
+  if(!Number.isInteger(dy)||dy<0||dy>1000)return{ok:false,msg:'Masa berlaku harus 0-1000 hari'};
+  const code=mkRandom(type,rw,0,dy),rec=decode(code);
+  await tx('codes/'+code,c=>c||rec);
+  return{ok:true,code};
+}
+async function redeem(raw){
+  const code=(raw||'').trim().toUpperCase().replace(/\s+/g,'');
+  if(!code)return{ok:false,msg:'Masukkan kode dulu'};
+  if(code===ADMIN_WORD)return{ok:true,admin:true};
+  const red=ls.get('xa_red',[]);
+  if(red.includes(code))return{ok:false,msg:'Kode ini sudah kamu pakai di perangkat ini'};
+  const fx=CODES_U[code];
+  if(fx){addLim(fx.type,fx.reward);red.push(code);ls.set('xa_red',red);return{ok:true,msg:`Limit ${F[fx.type]} bertambah ${fx.reward}`}}
+  let why='Kode tidak ditemukan',rec;
+  try{
+    const base=decode(code);
+    const r=await tx('codes/'+code,c=>{const x=c||base;if(!x)return undefined;
+      if(x.exp&&Date.now()>=x.exp){why='Kode sudah kedaluwarsa';return undefined}
+      if(x.max&&(x.used||0)>=x.max){why='Kode sudah mencapai batas pengguna';return undefined}
+      return{...x,used:(x.used||0)+1}});
+    if(!r.ok)return{ok:false,msg:why};
+    rec=r.val;
+  }catch(e){return{ok:false,msg:e.message}}
+  addLim(rec.type,rec.reward);red.push(code);ls.set('xa_red',red);
+  return{ok:true,msg:`Limit ${F[rec.type]} bertambah ${rec.reward}`};
+}
+// kirim ke API
+const LINK=/^https?:\/\/(?:www\.)?whatsapp\.com\/channel\/([A-Za-z0-9_-]+)\/(\d+)\/?(?:[?#].*)?$/i;
+function cleanLink(s){const m=LINK.exec((s||'').trim());return m?`https://whatsapp.com/channel/${m[1]}/${m[2]}`:null}
+async function call(url){
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),TIMEOUT);
+  try{
+    let r;
+    try{r=await fetch(url,{signal:ac.signal})}
+    catch(e){if(e.name==='AbortError')throw e;await fetch(url,{signal:ac.signal,mode:'no-cors'});return{opaque:true}}
+    let d=null;try{d=await r.json()}catch(e){}
+    return{data:d,status:r.status};
+  }finally{clearTimeout(t)}
+}
+async function gate(f){
+  let on=true;try{on=(await getFlags())[f]}catch(e){}
+  if(!on)return F[f]+' sedang dinonaktifkan admin';
+  if(lim(f).left<=0)return 'Limit '+F[f]+' habis. Tunggu hitung mundur reset';
+  return null;
+}
+const failMsg=(d,r)=>(d&&((d.result&&d.result.message)||d.pesan||d.message||d.error))||('API menolak permintaan ('+r.status+')');
+async function doReact(lk,emo){
+  const link=cleanLink(lk);if(!link)return{ok:false,msg:'Link harus berformat https://whatsapp.com/channel/ID/NOMOR'};
+  const em=(emo||'').split(',').map(s=>s.trim()).filter(Boolean);
+  if(em.length<1||em.length>5||em.some(e=>!/\p{Extended_Pictographic}/u.test(e)))return{ok:false,msg:'Isi 1 sampai 5 emoji, pisahkan dengan koma'};
+  const g=await gate('react');if(g)return{ok:false,msg:g};
+  try{
+    const r=await call(`${API_BASE}/rch?key=${API_KEY_REACT}&url=${encodeURIComponent(link)}&reaction=${encodeURIComponent(em.join(','))}`);
+    if(r.opaque){spend('react');return{ok:true,msg:'Permintaan sudah dikirim ke API'}}
+    if(r.data&&r.data.result&&r.data.result.success===true){spend('react');return{ok:true,msg:'Reaction '+em.join(' ')+' berhasil dikirim'}}
+    return{ok:false,msg:failMsg(r.data,r)};
+  }catch(e){return{ok:false,msg:e.name==='AbortError'?'Waktu habis (90 detik), coba lagi':'Gagal terhubung ke API'}}
+}
+async function doPoll(lk,num){
+  const link=cleanLink(lk);if(!link)return{ok:false,msg:'Link harus berformat https://whatsapp.com/channel/ID/NOMOR'};
+  const n=Number(num);if(!Number.isInteger(n)||n<1||n>20)return{ok:false,msg:'Nomor pilihan harus 1 sampai 20'};
+  const g=await gate('poll');if(g)return{ok:false,msg:g};
+  try{
+    const r=await call(`${API_BASE}/vote/?key=${API_KEY_POLL}&url=${encodeURIComponent(link)}&number=${n}`);
+    if(r.opaque){spend('poll');return{ok:true,msg:'Permintaan sudah dikirim ke API'}}
+    const d=r.data;
+    if(d&&(d.status===true||d.code===200)&&d.success!==0){spend('poll');
+      return{ok:true,msg:'Vote berhasil'+(d.pilihan?' untuk "'+d.pilihan+'"':'')+(d.success!=null?' ('+d.success+' vote masuk)':'')}}
+    return{ok:false,msg:failMsg(d,r)};
+  }catch(e){return{ok:false,msg:e.name==='AbortError'?'Waktu habis (90 detik), coba lagi':'Gagal terhubung ke API'}}
+}
+window.XA={F,lim,createCode,redeem,doReact,doPoll,getFlags,resetLim,dbList,cleanLink,decode};
+</script>
+
+<script id="ui">
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function banner(m){$('#banner span').textContent=m;$('#banner').hidden=false}
+$('#bx').onclick=()=>{$('#banner').hidden=true};
+addEventListener('error',e=>banner('Terjadi error: '+e.message));
+addEventListener('unhandledrejection',e=>banner('Terjadi error: '+((e.reason&&e.reason.message)||e.reason)));
+// tema
+function setTheme(t){document.documentElement.dataset.t=t;try{localStorage.setItem('xa_theme',t)}catch(e){}
+  $('#theme').innerHTML=ic(t==='dark'?'sun':'moon')}
+let th=null;try{th=localStorage.getItem('xa_theme')}catch(e){}
+setTheme(th||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('#theme').onclick=()=>setTheme(document.documentElement.dataset.t==='dark'?'light':'dark');
+// tab
+let tab='react';
+$$('.tab').forEach(t=>t.onclick=()=>{tab=t.dataset.t;render()});
+// status
+let flags={react:true,poll:true};
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),p=n=>String(n).padStart(2,'0');return p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60)};
+function render(){
+  if(!flags[tab]&&flags[tab==='react'?'poll':'react'])tab=tab==='react'?'poll':'react';
+  $$('.tab').forEach(x=>{x.hidden=!flags[x.dataset.t];x.classList.toggle('on',x.dataset.t===tab)});
+  $('.tabs').hidden=!flags.react&&!flags.poll;
+  $$('.pane').forEach(p=>{p.hidden=!flags[p.id.slice(2)]||p.id!=='p-'+tab});
+  for(const f of['react','poll']){
+    const l=XA.lim(f);
+    $('#left-'+f).textContent=l.left;
+    $('#cd-'+f).innerHTML=l.left<=0?ic('clock')+' Reset dalam '+fmt(l.lock-Date.now()):'';
+    $('#off-'+f).hidden=flags[f];
+    $('#'+(f==='react'?'r':'p')+'-go').disabled=!flags[f]||l.left<=0||busy[f];
+  }
+}
+const busy={react:false,poll:false};
+async function refreshFlags(){try{flags=await XA.getFlags()}catch(e){banner('Gagal membaca status ON/OFF: '+e.message)}render()}
+function show(id,r){const el=$(id);el.hidden=false;el.className='res '+(r.ok?'ok':'err');el.innerHTML=ic(r.ok?'check':'alert')+'<span>'+esc(r.msg)+'</span>'}
+async function run(f,btn,res,fn){
+  busy[f]=true;render();$(btn).innerHTML=ic('clock')+'Mengirim...';
+  let r;try{r=await fn()}catch(e){r={ok:false,msg:e.message}}
+  busy[f]=false;show(res,r);if(!r.ok)banner(r.msg);
+  $(btn).innerHTML=ic('send')+(f==='react'?'Kirim Reaction':'Kirim Vote');render();
+}
+$('#r-go').onclick=()=>run('react','#r-go','#res-react',()=>XA.doReact($('#r-link').value,$('#r-emo').value));
+$('#p-go').onclick=()=>run('poll','#p-go','#res-poll',()=>XA.doPoll($('#p-link').value,$('#p-num').value));
+// kode & admin
+$('#code-go').onclick=async()=>{
+  const r=await XA.redeem($('#code').value);
+  if(r.admin){$('#code').value='';$('#res-code').hidden=true;$('#admin').hidden=false;refreshFlags();loadList();$('#admin').scrollIntoView({behavior:'smooth'});return}
+  show('#res-code',r);if(r.ok)$('#code').value='';render();
+};
+$('#code').addEventListener('keydown',e=>{if(e.key==='Enter')$('#code-go').click()});
+$('#a-close').onclick=()=>{$('#admin').hidden=true};
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){copy(b.dataset.copy);b.innerHTML=ic('check')}});
+$('#a-make').onclick=async()=>{
+  const r=await XA.createCode({type:$('#a-type').value,reward:$('#a-rw').value,days:$('#a-dy').value});
+  const el=$('#res-admin');el.hidden=false;el.className='res '+(r.ok?'ok':'err');
+  el.innerHTML=r.ok?ic('check')+'<span>Kode dibuat: <b>'+esc(r.code)+'</b></span><button class="btn sm" data-copy="'+esc(r.code)+'" style="margin-left:auto">'+ic('copy')+'</button>':ic('alert')+'<span>'+esc(r.msg)+'</span>';
+  if(r.ok){loadList()}else banner(r.msg);
+};
+for(const f of['react','poll']){
+  $('#z-'+f).onclick=()=>{XA.resetLim(f);render()};
+}
+async function loadList(){
+  const el=$('#a-list');
+  try{
+    const c=await XA.dbList('codes'),a=Object.values(c).filter(x=>x&&x.name).sort((x,y)=>(y.exp||0)-(x.exp||0));
+    el.innerHTML=a.length?a.map(x=>`<div class="item"><div><b>${esc(x.name)}</b><span class="chip">${esc(XA.F[x.type]||x.type)}</span><small>Hadiah +${+x.reward} · Pakai ${+x.used||0}/${x.max?+x.max:'∞'} · ${x.exp?'s/d '+new Date(x.exp).toLocaleDateString('id-ID'):'tanpa batas waktu'}</small></div><button class="btn sm" data-copy="${esc(x.name)}" aria-label="Salin">${ic('copy')}</button></div>`).join(''):'<small>Belum ada kode.</small>';
+  }catch(e){el.textContent='';banner('Gagal memuat daftar kode: '+e.message)}
+}
+$('#a-ref').onclick=loadList;
+render();refreshFlags();setInterval(render,1000);setInterval(refreshFlags,20000);
+</script>
+</body>
+</html>
